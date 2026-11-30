@@ -12,6 +12,7 @@ What requires explicit owner approval, how it is recorded, and what can never be
 | Commit | owner (default) / auto per delivery mode | `git` + delivery records | ✅ `delivery` |
 | Feature closure (`Mark as Done`) | **Always human** | `approvals.done: {timestamp}` | ❌ never |
 | Publishing | Always | `approvals.publish[target, content-hash]` | ❌ never |
+| Feedback change set (per sync cycle) | Always, MVP | `approvals.feedback[cycle]: {proposed_changes_sha256, timestamp}` | ❌ never (MVP) |
 
 ## Protocol
 

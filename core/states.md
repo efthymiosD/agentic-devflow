@@ -64,3 +64,12 @@ On resume, reconcile in this order: (1) Git branch/head/dirty vs `state.json`; (
 operation vs remote reality; (3) artifacts referenced by the stage; (4) retry counts. Any
 mismatch ⇒ stop in `BLOCKED` with a reconciliation summary for the owner. Automatic
 continuation only when all four reconcile cleanly.
+
+## Feedback-cycle note (annex v1.1)
+
+MR/PR feedback sync does **not** add new states. A sync cycle runs inside the current
+stage and, after owner approval of the proposed change set, approved feedback re-enters
+the normal flow as implementation work: `IMPLEMENTING → REVIEWING → VERIFYING →
+WAITING_SUBTASK_APPROVAL → …` for the affected change set. Unapproved proposals leave the
+stage unchanged. Sync never merges and never produces `DONE`; closure stays human-only
+regardless of review status.

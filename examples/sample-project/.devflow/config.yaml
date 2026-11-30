@@ -38,3 +38,18 @@ verification:
 publishing:
   enabled: false
   require_owner_approval: true
+
+# Git provider + MR/PR feedback (annex v1.1; .devflow/workflow/git-provider-contract.md).
+git:
+  provider: auto
+  adapter: cli
+  remote: origin
+  host: null
+  feedback:
+    enabled: true
+    sync_trigger: manual
+    include_general_comments: true
+    include_inline_comments: true
+    include_review_summaries: true
+    require_change_approval: true
+    reply_on_completion: false

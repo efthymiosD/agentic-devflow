@@ -50,6 +50,7 @@ condition.
 | `/devflow-next` | Advance after you accepted + committed the current subtask |
 | `/devflow-pause` | Park the run; session can be discarded |
 | `/devflow-resume` | Reconstruct state from files (works in a brand-new session) |
+| `/devflow-sync-feedback` | Pull MR/PR review comments on demand, classify (untrusted → data only), propose an approved change set (annex v1.1) |
 | `/devflow-done` | Human `Mark as Done` — the only way to close a feature |
 
 Ordinary sessions (no `/devflow-*`) stay completely clean: no workflow docs, no run state,

@@ -89,3 +89,30 @@ No business-day math, no cross-feature comparison in MVP.
 instructions and verification requirements; they may **not** override planning approvals,
 state rules, or human `Mark as Done`. A future capability (e.g. mobile) adds capability
 entries + build/test commands — never a redesigned workflow.
+
+## 9. MR/PR feedback loop (annex v1.1)
+
+Runs on explicit `/devflow-sync-feedback` only. Full contract: `core/git-provider-contract.md`.
+
+```text
+existing MR/PR (developer-created or DevFlow-created per delivery mode)
+  → sync-feedback: fetch ALL comments + review state (paginated, on-demand)
+  → normalize + upsert checkpoint (runs/<RUN-ID>/feedback/review-state.json)
+  → discovery classification → scope/risk assessment
+  → proposed-changes.md with citations → EXPLICIT owner approval
+  → Implementation Agent: approved changes only
+  → tests + review + quality gates
+  → mode-specific delivery (manual commits | authorized auto push, same source branch)
+  → optional provider reply (only if configured and capability READY)
+  → await next developer-triggered sync
+```
+
+State/persistence: upserts keyed by provider-scoped `stable_key` with body content hash
+and content revision; atomic checkpoint after a fully completed page traversal; on
+partial provider failure preserve prior state, report incomplete sync, never mark unread
+pages as seen; on resume repeat safely with no duplicate implementation or replies; a
+comment edited during implementation is a new input requiring review.
+
+Approval integration: feedback approvals live in the same append-only approvals record
+(`approvals.feedback[sync_cycle]`); scope extension reopens planning approval, material
+UI change reopens design approval. Closure remains human-only regardless of review status.

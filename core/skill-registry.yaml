@@ -79,6 +79,14 @@ skills:
     verification_ids: []
     version: 1.0.0
 
+  - id: feedback-sync
+    description: On-demand MR/PR feedback sync; untrusted-comment classification, proposed change set with owner approval, approved changes only.
+    capabilities: []
+    applicable_stages: [IMPLEMENTING, WAITING_SUBTASK_APPROVAL, WAITING_NEXT, AWAITING_FEATURE_ACCEPTANCE]
+    required_project_tools: [git]
+    verification_ids: []
+    version: 1.0.0
+
   - id: reporting
     description: Subtask briefs, feature technical report, optional product brief.
     capabilities: []

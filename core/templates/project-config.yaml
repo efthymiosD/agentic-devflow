@@ -40,3 +40,20 @@ verification:
 publishing:
   enabled: false
   require_owner_approval: true
+
+# Git provider + MR/PR feedback (annex v1.1; core/git-provider-contract.md).
+# Delivery mode is configured above at `delivery` (single source of truth);
+# the annex's git.delivery_mode is satisfied by that key.
+git:
+  provider: auto            # auto | gitlab | github
+  adapter: cli              # cli | api; mcp reserved for future
+  remote: origin
+  host: null                # optional self-hosted override — confirm with developer
+  feedback:
+    enabled: true
+    sync_trigger: manual    # MVP only — on-demand /devflow-sync-feedback, never polled
+    include_general_comments: true
+    include_inline_comments: true
+    include_review_summaries: true
+    require_change_approval: true
+    reply_on_completion: false

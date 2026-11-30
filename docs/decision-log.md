@@ -8,6 +8,9 @@
 | D-004 | 2026-11-30 | **Local-only until full implementation and owner approval** | Owner instruction 2026-11-30 | No GitHub remotes, no pushes, no publishing; all repos local Git only |
 | D-005 | 2026-11-30 | M0 spike repo kept at `~/IdeaProjects/devflow-m0-spike` (disposable) | Reproducible M0 evidence; separate from framework repo | May be deleted after M1 test fixtures absorb its coverage |
 | D-006 | 2026-11-30 | Do **not** rely on named-session creation via `-s` with arbitrary IDs | v2.4.3 rejects non-`ses` IDs despite help text | State durability relies on `.devflow/` files, not harness session features — which the plan requires anyway |
+| D-007 | 2026-11-30 | **Git Provider & MR/PR Feedback annex adopted** (v1.1) as incremental amendment | Owner instruction; provider-agnostic contract, on-demand sync, untrusted-comment safety, per-operation permission statuses | See `core/git-provider-contract.md`, `skills/feedback-sync`, `/devflow-sync-feedback`, `docs/acceptance-tests.md` (DV-22–37); annex archived at `docs/annex-git-provider-and-mr-feedback.md` |
+| D-008 | 2026-11-30 | First real provider adapter: **GitHub via `gh` CLI** | `gh` 2.103.3 installed locally; `glab` absent; annex permits one adapter in the first vertical slice | GitLab/`glab` deferred (DV-22 blocked until second adapter); normalized models stay provider-neutral so nothing downstream assumes GitHub |
+| D-009 | 2026-11-30 | Delivery mode stays configured at top level `delivery:`; annex `git.delivery_mode` satisfied by that key | Avoid two sources of truth for the same setting | `feedback.sync_trigger` remains orthogonal (`manual` = on-demand); `NO_REVIEW_REQUEST` rule unaffected |
 
 ## Deliberate omissions (per plan §7)
 
