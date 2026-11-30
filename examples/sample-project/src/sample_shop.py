@@ -71,7 +71,19 @@ class Cart:
         self._items[sku] = (price_cents, self._items.get(sku, (price_cents, 0))[1] + qty)
 
     def total_cents(self) -> int:
-        return sum(price * qty for price, qty in self._items.values())
+        """Return the cart total in integer cents.
+
+        With an active discount (applied via apply_discount), the total is
+        the pre-discount total minus the percentage, floored to the cent:
+        discount = total * pct // 100 (integer math only, OQ-3 accepted
+        default). The result is clamped at 0 so it is never negative for
+        any total and any valid pct (REQ-03).
+        """
+        total = sum(price * qty for price, qty in self._items.values())
+        if self._discount_pct is None:
+            return total
+        discount = total * self._discount_pct // 100
+        return max(total - discount, 0)
 
     def items(self) -> dict:
         return dict(self._items)
