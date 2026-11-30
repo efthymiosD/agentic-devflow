@@ -1,0 +1,16 @@
+# Decision Log
+
+| ID | Date | Decision | Rationale | Consequences |
+|----|------|----------|-----------|--------------|
+| D-001 | 2026-11-30 | Harness order swapped to **OpenCode-first** | Claude Code is not installed on this machine (`claude` not found); OpenCode v2.4.3 passed all M0 checks | Claude adapter ships as scaffolding marked UNVERIFIED in `docs/compatibility-matrix.md`; DV-21 cross-harness test deferred until Claude Code is installed |
+| D-002 | 2026-11-30 | OpenCode entry points are **commands** (`/devflow-*`); workflow skills use `autoinvoke: false` | Verified: commands expand headlessly; hidden skills load by explicit ID; ordinary sessions stay clean (M0-T6) | DV-01 covered by verified mechanism, not prose hope |
+| D-003 | 2026-11-30 | Subagent tool restrictions enforced via OpenCode **permissions rules** (e.g. `shell: deny` for planner/reviewer) | M0-T4 proved hard enforcement, not prompt-level | Adapters carry real permission lists; prompt prose is defense-in-depth only |
+| D-004 | 2026-11-30 | **Local-only until full implementation and owner approval** | Owner instruction 2026-11-30 | No GitHub remotes, no pushes, no publishing; all repos local Git only |
+| D-005 | 2026-11-30 | M0 spike repo kept at `~/IdeaProjects/devflow-m0-spike` (disposable) | Reproducible M0 evidence; separate from framework repo | May be deleted after M1 test fixtures absorb its coverage |
+| D-006 | 2026-11-30 | Do **not** rely on named-session creation via `-s` with arbitrary IDs | v2.4.3 rejects non-`ses` IDs despite help text | State durability relies on `.devflow/` files, not harness session features — which the plan requires anyway |
+
+## Deliberate omissions (per plan §7)
+
+- No custom CLI in MVP; no parallel worktrees; no model/provider/reasoning overrides.
+- Full-auto delivery (DV-16/17) is not advertised until kill tests pass in a sandbox remote.
+- Publishing integrations require explicit owner approval per publish.
