@@ -12,3 +12,5 @@
 examples/sample-project/**/__pycache__/
 examples/sample-project/.pytest_cache/
 .idea/
+examples/sample-project/.opencode/
+examples/sample-project/.devflow/workflow/

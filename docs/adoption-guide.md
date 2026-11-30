@@ -15,6 +15,7 @@ From the framework repo root, inside your project directory:
 
 ```sh
 # 1. Native adapter (agents, commands, skills)
+mkdir -p <project>/.opencode
 cp -R <devflow>/adapters/opencode/agents    <project>/.opencode/agents
 cp -R <devflow>/adapters/opencode/commands  <project>/.opencode/commands
 cp -R <devflow>/adapters/opencode/skills    <project>/.opencode/skills
