@@ -23,6 +23,9 @@ cp -R <devflow>/adapters/opencode/skills    <project>/.opencode/skills
 # 2. Workflow contracts + templates (versioned with your project)
 mkdir -p <project>/.devflow
 cp -R <devflow>/core/.                     <project>/.devflow/workflow/
+#    Capability skills as readable references for any agent/subagent
+#    (in addition to .opencode/skills, which handles harness discovery)
+cp -R <devflow>/skills                     <project>/.devflow/workflow/skills
 
 # 3. Runtime directories
 mkdir -p <project>/.devflow/{knowledge,specs,runs,local}

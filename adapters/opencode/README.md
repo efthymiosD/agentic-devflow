@@ -27,6 +27,8 @@ Install steps: `docs/adoption-guide.md`.
   reply formats; the run contract is the artifact file, never the chat reply.
 - Workflow contracts install to `.devflow/workflow/` (versioned with the project) so
   commands and agents can reference them without the framework repo being present.
+  Canonical skills additionally install to `.devflow/workflow/skills/` as readable
+  references — the discoverable copies for the harness live in `.opencode/skills/`.
 
 ## Consistency with canonical
 
