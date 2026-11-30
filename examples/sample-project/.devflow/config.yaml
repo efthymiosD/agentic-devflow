@@ -1,0 +1,40 @@
+# DevFlow project configuration (team-wide, checked into Git)
+
+schema_version: 1
+project_id: sample-project
+profile: developer-controlled
+
+approval:
+  planning: required
+  subtask: manual
+  ui_design: required_when_applicable
+
+progression: manual
+
+delivery: none
+
+review: skill-only
+
+retry:
+  enabled: true
+  max_corrections: 3
+
+verification:
+  limited_profile: true
+  commands:
+    build: "python3 -m compileall -q src"
+    test: "python3 -m unittest discover -s tests"
+  blocking_checks:
+    - build
+    - tests
+    - approved_behavior
+  optional_checks:
+    - maintainability
+    - architecture
+    - security
+    - reliability
+    - duplication
+
+publishing:
+  enabled: false
+  require_owner_approval: true

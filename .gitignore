@@ -1,0 +1,14 @@
+# DevFlow runtime and private state is local-only
+.devflow/local/
+.devflow/runs/
+.devflow/local/**
+.devflow/runs/**
+*.local.yaml
+
+# OS noise
+.DS_Store
+
+# Example project artifacts
+examples/sample-project/**/__pycache__/
+examples/sample-project/.pytest_cache/
+.idea/
