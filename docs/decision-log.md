@@ -11,6 +11,7 @@
 | D-007 | 2026-11-30 | **Git Provider & MR/PR Feedback annex adopted** (v1.1) as incremental amendment | Owner instruction; provider-agnostic contract, on-demand sync, untrusted-comment safety, per-operation permission statuses | See `core/git-provider-contract.md`, `skills/feedback-sync`, `/devflow-sync-feedback`, `docs/acceptance-tests.md` (DV-22–37); annex archived at `docs/annex-git-provider-and-mr-feedback.md` |
 | D-008 | 2026-11-30 | First real provider adapter: **GitHub via `gh` CLI** | `gh` 2.103.3 installed locally; `glab` absent; annex permits one adapter in the first vertical slice | GitLab/`glab` deferred (DV-22 blocked until second adapter); normalized models stay provider-neutral so nothing downstream assumes GitHub |
 | D-009 | 2026-11-30 | Delivery mode stays configured at top level `delivery:`; annex `git.delivery_mode` satisfied by that key | Avoid two sources of truth for the same setting | `feedback.sync_trigger` remains orthogonal (`manual` = on-demand); `NO_REVIEW_REQUEST` rule unaffected |
+| D-010 | 2026-11-30 | M5 vertical slice runs against a **local bare-repo remote + file-backed review store** (sandbox provider adapter, test fixture) | Owner's local-only rule blocks github.com/`gh` until full implementation + approval; delivery/feedback mechanics must still be tested for real | Sandbox is explicitly NOT a supported production provider; GitHub/`gh` stays the first production adapter (D-008) and activates only after owner approval |
 
 ## Deliberate omissions (per plan §7)
 

@@ -88,3 +88,24 @@ permission never falls back to an alternative identity silently, never mutates t
 permissions (no test requests/comments/commits), and never prints tokens or secrets.
 When provider access is unavailable, provider-dependent commands are disabled and
 reported as such; local planning/implementation stay available.
+
+## Local sandbox provider (test fixture — NOT a supported production provider)
+
+Purpose: exercise delivery + feedback mechanics (operation-safety protocol, auto-pr,
+sync-feedback, DV-16/17-style kill tests) entirely locally, before `gh`/github.com use
+is approved. Implemented in `examples/sandbox/` with a **local bare Git repo as remote**
+and a **file-backed review store** (`<bare-repo>/reviews.json`) simulating host state.
+
+| Contract operation | Sandbox mapping |
+|---|---|
+| `detectRepository` | `git remote get-url origin` |
+| `findReviewRequest` | read `reviews.json`, match by source branch or id |
+| `createReviewRequest` | append entry to `reviews.json` (host store) |
+| `getReviewRequest` / `getReviewStatus` | read `reviews.json` |
+| `listReviewComments` | read `reviews.json` comments (general + inline kinds; pagination simulated via `page`/`per_page` keys) |
+| `replyToComment` | append reply to the comment entry in `reviews.json` |
+
+Rules: the store is host state, written only through adapter operations; "merge" is a
+real Git merge into the remote's `main` performed by the host simulator; `requires_review`
+flags let DV-17 (host-required review) be tested. GitHub (`gh`) remains the first
+production adapter and is blocked only by the local-only rule, not by design.
