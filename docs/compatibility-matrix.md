@@ -29,6 +29,7 @@
 4. **Custom default agents:** this machine's global config selects agent `ddd-engineer` / model `hy4-flash` for new sessions. DevFlow adapters must not assume the `build` default agent and must work under user-customized defaults.
 5. **Commands are discovered and expandable headlessly** — DevFlow entry points (`/devflow-start` etc.) can be exercised in CI-like scripted tests without the TUI.
 6. **Skill precedence:** `.claude/skills` is a lower-precedence compatibility source; shipping the same skill ID in both `.claude/skills` and `.opencode/skills` of one project must be avoided.
+7. **Default model is not stable for headless runs** (observed 2026-12-08): a fresh session's default model can be geo-blocked/unavailable ("This model is not available in your country"), failing the run before any prompt executes. Scripted DevFlow tests should pass `--model <verified model>` explicitly (e.g. `opencode-go/hy4-flash`); interactive use is unaffected.
 
 ## Blocked / deferred validations
 
