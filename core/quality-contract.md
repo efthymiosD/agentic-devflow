@@ -56,3 +56,12 @@ Generic command-based output adapter first (parse configured command output); So
 ArchUnit/Modulith (via project test commands), security/reliability scanners as available.
 Record provider names + versions. Out of MVP scope: rework rate, escaped-defect rate,
 mutation score, automated complexity comparison.
+
+## Canonical `linked_tests` id format
+
+Scenario `linked_tests` entries MUST use: `<test-path>::<TestClass>::<test_method>`
+(e.g. `tests/test_sample_shop.py::TestCartDiscountCodes::test_BV002_unknown_code_rejected`).
+Dotted Python paths are **not** valid ids. The unittest `-v` output maps to ids as
+`test_method (module.Class) ... ok` → `<discovered-path>::<Class>::<test_method>`;
+coverage checkers must resolve ids through this mapping (proven necessary in RUN-20261208-006,
+where an implementer used dotted paths and an ad-hoc matcher failed).
