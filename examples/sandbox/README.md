@@ -33,6 +33,21 @@ the bare repo's `main` (performed by the host simulator, i.e. an explicit test s
 `requires_review: true` on a request entry lets DV-17 (host-required review blocks
 full-auto merge) be tested without touching GitHub.
 
+## Pagination (added after DV-32 testing)
+
+`reviews.json` entries may carry a `pagination: {per_page, fail_pages}` object:
+
+- `per_page` — the adapter's `listReviewComments` slices comments into pages of this size
+  with an offset cursor; a sync must traverse every page before writing its checkpoint.
+- `fail_pages` — **fault injection for tests**: listed page numbers raise a simulated
+  provider error mid-traversal. The adapter contract requires: no checkpoint written
+  on incomplete traversal, prior state preserved, unread pages never marked seen,
+  resume repeats safely with no duplicate implementation/replies.
+
+Verified behaviors (see `docs/acceptance-tests.md` results): DV-16 both directions,
+DV-17, DV-24/25/26/27/28, DV-32 (pagination failure + execution-crash recovery), and
+multi-page no-op re-sync.
+
 ## What to exercise here
 
 - DV-16-style: crash after push before recording the result → resume must detect the

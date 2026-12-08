@@ -31,3 +31,16 @@ Authoritative owner-plan scenarios DV-01–DV-21 live in
   and DV-32 demonstrated on the first real adapter (GitHub/`gh` locally).
 - GitLab scenarios (DV-22) defer until a second adapter is built — optional first slice.
 - MVP MVP gate unchanged: DV-01–15, DV-18–19 core tests.
+
+## Results so far (2026-12-08, local sandbox provider — see D-010)
+
+| Tests | Status |
+|---|---|
+| DV-01, DV-02, DV-04, DV-05, DV-06, DV-08, DV-10, DV-12, DV-18, DV-19 | ✅ live (FEAT-001/002/003 runs) |
+| DV-16 (both crash directions), DV-17 | ✅ live (kill tests on sandbox remote) |
+| DV-24, DV-25, DV-26, DV-27, DV-28 | ✅ live (MR-1 feedback cycles) |
+| DV-30 | ✅ live (FEAT-003 manual mode + developer-created MR-2) |
+| DV-31 | ✅ live (same-source-branch push in auto-pr, FEAT-002) |
+| DV-32 | ✅ live (MR-3 fixture: page-2 fault → no checkpoint, prior state preserved; resume → 7/7 upserted atomically; execution-crash → regenerated from persisted state, zero duplicates; multi-page no-op) |
+| DV-22 (GitLab), real `gh` rows | ⏸ second adapter / owner approval for github.com |
+| DV-03, DV-07, DV-09, DV-11, DV-13–15, DV-20, DV-21 | ⏸ not yet exercised (full acceptance pass remaining) |
