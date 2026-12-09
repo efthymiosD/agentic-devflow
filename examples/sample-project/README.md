@@ -3,11 +3,19 @@
 Minimal runnable project used by DevFlow's own acceptance tests (plan §6, DV-02…DV-19).
 Python stdlib only — no dependencies to install.
 
+**State:** synced with the M5+ sandbox working clone (`~/IdeaProjects/devflow-sandbox/work/sample-shop`)
+after the five acceptance-test features. `src/sample_shop.py` carries the accumulated
+public API (apply_discount, remove_item, count_items, has_items — each shipped through a
+separate DevFlow run), `src/cart.html` is the FEAT-006 cart summary screen built from the
+owner-approved design, and `.devflow/specs/` holds the five approved specifications.
+Run history and runtime state stay in the sandbox (git-ignored by design).
+
 ## Commands (also in `.devflow/config.yaml`)
 
 ```sh
 python3 -m compileall -q src          # build check
-python3 -m unittest discover -s tests # tests
+python3 -m unittest discover -s tests # tests (26: backend + cart-screen structural)
+open src/cart.html                    # view the cart summary screen
 ```
 
 ## DevFlow installation state

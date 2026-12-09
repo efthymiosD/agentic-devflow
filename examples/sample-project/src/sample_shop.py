@@ -37,7 +37,10 @@ class Cart:
         - a second code while one is already active (stacking is out of scope),
         - malformed codes (not "SAVE-<pct>" with pct an integer 1-100),
         - well-formed but unknown codes (absent from the catalog).
-        Failed calls never partially apply state.
+        Failed calls never partially apply state: validation runs to
+        completion before any mutation, so a rejected code (a second code
+        while one is active, a malformed code, or an unknown code) leaves
+        the cart exactly as it was.
         """
         if self._discount_pct is not None:
             raise ValueError(
@@ -70,6 +73,51 @@ class Cart:
             raise ValueError("qty must be positive")
         self._items[sku] = (price_cents, self._items.get(sku, (price_cents, 0))[1] + qty)
 
+    def remove_item(self, sku: str, qty: int = 1) -> None:
+        """Remove qty units of sku from the cart.
+
+        Note: re-adding a previously fully-removed SKU starts a fresh entry
+        priced by the new add() call (add() semantics, not removal history).
+
+        Validates before any mutation (failed calls leave the cart
+        unchanged — no partial removal). Raises ValueError for:
+        - qty that is not a positive integer (OQ-2 accepted default),
+        - a SKU not in the cart (REQ-02), naming the unknown SKU,
+        - removing more units than the cart holds (REQ-03).
+        On success the stored quantity is reduced; per OQ-1's accepted
+        default the SKU key is deleted once the quantity reaches zero,
+        so items() only lists SKUs actually in the cart. Totals are
+        recomputed by total_cents(), so any active discount continues
+        to apply to the remaining items.
+        """
+        if not isinstance(qty, int) or qty <= 0:
+            raise ValueError("qty must be a positive integer")
+        if sku not in self._items:
+            raise ValueError(f"unknown SKU {sku!r}: not in the cart")
+        price_cents, current_qty = self._items[sku]
+        if qty > current_qty:
+            raise ValueError(
+                f"cannot remove {qty} unit(s) of {sku!r}: only {current_qty} "
+                "in the cart (insufficient quantity)"
+            )
+        remaining = current_qty - qty
+        if remaining == 0:
+            del self._items[sku]
+        else:
+            self._items[sku] = (price_cents, remaining)
+
+    def has_items(self) -> bool:
+        """Return True iff the cart holds at least one SKU (REQ-01).
+
+        Key-presence semantics, consistent with count_items() and
+        FEAT-002's OQ-1 zero-qty key-deletion behavior: a new/empty cart
+        reports False (REQ-02); adding any item makes it True; removing
+        the final unit of the last SKU makes it False again. Read-only;
+        depends only on the cart's SKU key set, never on quantities,
+        prices, or any active discount state.
+        """
+        return len(self._items) > 0
+
     def total_cents(self) -> int:
         """Return the cart total in integer cents.
 
@@ -87,3 +135,20 @@ class Cart:
 
     def items(self) -> dict:
         return dict(self._items)
+
+    def count_items(self) -> int:
+        """Return the number of distinct SKUs currently in the cart.
+
+        Per OQ-1's accepted default (FEAT-003 plan v1), this counts the
+        keys of items() — the distinct SKUs actually in the cart — not
+        the total unit count (qty sum), which is explicitly out of scope.
+        The count is independent of prices, quantities, and any active
+        discount state. It is 0 for a new/empty cart, and it decreases
+        when the final unit of a SKU is removed, which relies on
+        FEAT-002's OQ-1 zero-qty key-deletion semantics (remove_item
+        deletes a SKU's key once its quantity reaches zero, so the key
+        set always equals the SKUs actually in the cart); if that
+        default were ever revised, this method's semantics would change
+        with it.
+        """
+        return len(self._items)

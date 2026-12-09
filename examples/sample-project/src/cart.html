@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart summary</title>
+<!--
+  Implements approved design APPR-0001 (FEAT-006, RUN-20261208-007).
+  Static, self-contained: no build step, no external assets, no framework,
+  no executable JavaScript. The JSON blocks are data, not behavior; they
+  mirror the backend `Cart` shape (sku, price_cents, qty, discount_pct).
+
+  The approved design ships three mockup variants (discount active, empty,
+  no discount). This single file carries all three as static alternate
+  renderings, one per `section[data-cart-variant]` below; each section
+  mirrors its approved mockup's structure exactly (testids, formatting,
+  discount display rule). The discount-active variant is the primary
+  happy-path rendering. Money formatting rule: "$%d.%02d" from integer
+  cents (1250 -> $12.50; 1250 cents at 20% off -> 1000 -> $10.00).
+-->
+<style>
+  :root {
+    --ink: #1a1a1a;          /* body text — 16.1:1 on white */
+    --muted: #555555;        /* secondary text — 7.5:1 on white */
+    --border: #d0d0d0;       /* table rules */
+    --accent: #1a7f37;       /* discount green — 5.0:1 on white */
+    --bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .page { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+  h2 { font-size: 1rem; margin: 2rem 0 1rem; color: var(--muted); }
+
+  table { border-collapse: collapse; width: 100%; }
+  caption {
+    text-align: left; font-size: 0.875rem; color: var(--muted);
+    padding-bottom: 0.5rem;
+  }
+  th, td { border-bottom: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; }
+  thead th { border-bottom-width: 2px; font-size: 0.875rem; color: var(--muted); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tfoot td { border-bottom: none; padding-top: 0.75rem; }
+
+  .label { color: var(--muted); }
+  del.original-total { color: var(--muted); }
+  .discount-note { color: var(--accent); font-size: 0.875rem; }
+  .discounted-total { font-weight: 700; font-size: 1.125rem; }
+  .total { font-weight: 700; font-size: 1.125rem; }
+
+  .empty-state {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2rem 1.25rem;
+    text-align: center;
+  }
+  .empty-state p { margin: 0; }
+  .empty-hint { color: var(--muted); font-size: 0.875rem; margin-top: 0.5rem !important; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Your cart</h1>
+
+  <!--
+    Variant 1 of 3 — discount active (PRIMARY rendering, mirrors
+    mockup-cart.html). Sample cart data (placeholder), mirroring Cart
+    semantics from the discovery note.
+  -->
+  <section data-cart-variant="discount-active" aria-label="Cart summary — discount active">
+    <h2>Variant: discount active (primary rendering)</h2>
+
+    <script type="application/json" id="cart-sample-data-discount-active">
+      {
+        "items": [
+          { "sku": "SKU-1", "price_cents": 500, "qty": 2 },
+          { "sku": "SKU-2", "price_cents": 250, "qty": 1 }
+        ],
+        "discount_pct": 20,
+        "discount_code": "SAVE-20",
+        "total_cents": 1250,
+        "discounted_total_cents": 1000
+      }
+    </script>
+
+    <table data-testid="cart-items-table">
+      <caption>Items currently in the cart (sample data)</caption>
+      <thead>
+        <tr>
+          <th scope="col">SKU</th>
+          <th scope="col" class="num">Unit price</th>
+          <th scope="col" class="num">Qty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-testid="cart-row-SKU-1">
+          <td data-testid="cart-sku-SKU-1">SKU-1</td>
+          <td class="num" data-testid="cart-unit-price-SKU-1">$5.00</td>
+          <td class="num" data-testid="cart-qty-SKU-1">2</td>
+        </tr>
+        <tr data-testid="cart-row-SKU-2">
+          <td data-testid="cart-sku-SKU-2">SKU-2</td>
+          <td class="num" data-testid="cart-unit-price-SKU-2">$2.50</td>
+          <td class="num" data-testid="cart-qty-SKU-2">1</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2"><span class="label">Total</span>
+            <del class="original-total" data-testid="cart-total-original">$12.50</del>
+          </td>
+          <td class="num"><span class="discounted-total" data-testid="cart-total-discounted">$10.00</span></td>
+        </tr>
+        <tr>
+          <td colspan="3">
+            <span class="discount-note" data-testid="cart-discount-row">Discount SAVE-20 (−20%) applied</span>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <!--
+    Variant 2 of 3 — empty state (mirrors mockup-cart-empty.html).
+    REQ-03: when the cart holds no items, the screen shows an explicit
+    empty state and NO items table is rendered in this variant.
+  -->
+  <section data-cart-variant="empty" aria-label="Cart summary — empty state">
+    <h2>Variant: empty cart</h2>
+
+    <!-- Sample cart data (placeholder): no items, no discount -->
+    <script type="application/json" id="cart-sample-data-empty">
+      { "items": [], "discount_pct": null, "total_cents": 0 }
+    </script>
+
+    <!-- No items table is rendered in the empty state (REQ-03) -->
+    <div class="empty-state" data-testid="cart-empty" role="status">
+      <p data-testid="cart-empty-message">Your cart is empty.</p>
+      <p class="empty-hint">Items you add will appear here.</p>
+    </div>
+  </section>
+
+  <!--
+    Variant 3 of 3 — no discount active (mirrors mockup-cart-no-discount.html).
+    Same happy-path dataset as variant 1 but WITHOUT an active discount:
+    only one total is shown (no struck-through original, no discount row).
+  -->
+  <section data-cart-variant="no-discount" aria-label="Cart summary — no discount active">
+    <h2>Variant: no discount</h2>
+
+    <!-- Sample cart data (placeholder), mirroring Cart semantics; no active discount -->
+    <script type="application/json" id="cart-sample-data-no-discount">
+      {
+        "items": [
+          { "sku": "SKU-1", "price_cents": 500, "qty": 2 },
+          { "sku": "SKU-2", "price_cents": 250, "qty": 1 }
+        ],
+        "discount_pct": null,
+        "total_cents": 1250
+      }
+    </script>
+
+    <table data-testid="cart-items-table">
+      <caption>Items currently in the cart (sample data)</caption>
+      <thead>
+        <tr>
+          <th scope="col">SKU</th>
+          <th scope="col" class="num">Unit price</th>
+          <th scope="col" class="num">Qty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-testid="cart-row-SKU-1">
+          <td data-testid="cart-sku-SKU-1">SKU-1</td>
+          <td class="num" data-testid="cart-unit-price-SKU-1">$5.00</td>
+          <td class="num" data-testid="cart-qty-SKU-1">2</td>
+        </tr>
+        <tr data-testid="cart-row-SKU-2">
+          <td data-testid="cart-sku-SKU-2">SKU-2</td>
+          <td class="num" data-testid="cart-unit-price-SKU-2">$2.50</td>
+          <td class="num" data-testid="cart-qty-SKU-2">1</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2"><span class="label">Total</span></td>
+          <td class="num"><span class="total" data-testid="cart-total">$12.50</span></td>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+</div>
+</body>
+</html>
