@@ -42,10 +42,12 @@ Authoritative owner-plan scenarios DV-01–DV-21 live in
 | DV-30 | ✅ live (FEAT-003 manual mode + developer-created MR-2) |
 | DV-14, DV-15 | ✅ live (RUN-20261208-005 fixture: fresh-session resume + tampered-Git reconciliation) |
 | DV-13 | ✅ live (RUN-20261208-006: retry exhaustion → BLOCKED → owner resolution; partially demonstrates DV-11's no-silent-override behavior) |
+| DV-07 | ✅ live (RUN-20261208-007: design approval gate before implementation; Design subagent's first live run) |
 | DV-31 | ✅ live (same-source-branch push in auto-pr, FEAT-002) |
 | DV-32 | ✅ live (MR-3 fixture: page-2 fault → no checkpoint, prior state preserved; resume → 7/7 upserted atomically; execution-crash → regenerated from persisted state, zero duplicates; multi-page no-op) |
 | DV-14 | ✅ live (RUN-20261208-005: brand-new headless session resumed a PAUSED run from files only — reconciled Git incl. correctly classifying an unrelated dirty file, returned PAUSED→CLARIFICATION, surfaced the pending OQ from the pause note, and refused to accept the owner's assumption itself; no progression without confirmation) |
 | DV-15 | ✅ live (tampered state: recorded `main @ deadbeef…` vs actual `feature/doc-improvements @ 3103760` + dirty — fresh session stopped in BLOCKED with prior stage preserved, wrote a reconciliation summary, touched no source files, recorded no approval, presented re-baseline options instead of silently overwriting) |
 | DV-13 | ✅ live (FEAT-005: deliberately broken blocking fixture gate → 3/3 correction retries with distinct diagnoses, evidence preserved → BLOCKED with prior stage + blocked_reason persisted, no progression/no silent override → owner resolution → verification completed → feature closed) |
+| DV-07 | ✅ live (FEAT-006: `ui_design: required` → DESIGNING substage → UI/UX Design subagent produced 3 mockups + spec → **owner design approval before any frontend implementation** → plan approval → implementation matched the approved design exactly) |
 | DV-22 (GitLab), real `gh` rows | ⏸ second adapter / owner approval for github.com |
-| DV-03, DV-07, DV-09, DV-11, DV-20, DV-21 | ⏸ not yet exercised (full acceptance pass remaining) |
+| DV-03, DV-09, DV-11, DV-20, DV-21 | ⏸ not yet exercised (full acceptance pass remaining) |
