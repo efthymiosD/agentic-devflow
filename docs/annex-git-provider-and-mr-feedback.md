@@ -1,9 +1,9 @@
-# DevFlow MVP — Implementation Plan Annex: Git Provider Abstraction & MR/PR Feedback Loop
+# Git Provider Abstraction & MR/PR Feedback Loop
 
-**Status:** Agreed design amendment, ready to integrate into the existing DevFlow Local MVP Implementation Plan  
+**Status:** Agreed design amendment, integrated into the framework contracts  
 **Version:** 1.1 — 2026-11-30  
 **Scope:** All feature types (backend-only, frontend-only, full-stack) and all delivery modes (manual, auto PR/MR, full automatic).  
-**Approach:** Markdown-first, minimal provider adapters, no mandatory MCP, no polling or webhooks in MVP.
+**Approach:** Markdown-first, minimal provider adapters, no mandatory MCP, no polling or webhooks.
 
 ## 1. Decision summary
 
@@ -140,7 +140,7 @@ Track `provider`, `repository`, `request_id`, `last_successful_sync`, `comment s
 
 Write checkpoint atomically after a successful completed page traversal. On partial provider failure, preserve prior state and report incomplete sync; do not mark unread pages as seen. On resume, repeat safely and avoid duplicate implementation/replies. If a comment changes during implementation, treat its newest revision as a new input requiring review.
 
-## 7. Markdown-first MVP work items (add under Git & Delivery milestone, with dependencies on planning/recovery)
+## 7. Work items
 
 - [ ] Define provider contract and normalized review schemas, with contract examples.
 - [ ] Define configuration and onboarding validation, including detection/confirmation and non-destructive per-operation permission checks (with clear failure statuses).
@@ -172,6 +172,6 @@ Write checkpoint atomically after a successful completed page traversal. On part
 15. In Manual Mode, read-only MR/PR access allows feedback sync even without permission to create PRs or push; Auto modes surface missing write capability without performing destructive permission probes.
 16. If the repository has no review request or write access cannot be verified safely, onboarding reports `NOT_YET_TESTABLE` or `UNVERIFIED` rather than declaring unsupported capabilities verified.
 
-## 9. Integration instructions for the local implementation agent
+## 9. Integration notes
 
-Apply this annex as an **incremental modification** to the original DevFlow Local MVP Implementation Plan, not as a replacement. Amend (a) onboarding/configuration, (b) Git & Delivery milestone, (c) Discovery/Planning feedback inputs, (d) approval state transitions, (e) persistence/recovery, and (f) acceptance tests. Preserve all existing feature-type selection, skill extensibility, design approval, quality gates, metrics and manual feature closure. Keep the MVP implementation minimal and demonstrate one end-to-end vertical slice before adding second providers or transport options.
+Integrate as an **incremental amendment** to the existing contracts, not a replacement. Amend (a) onboarding/configuration, (b) Git & Delivery milestone, (c) Discovery/Planning feedback inputs, (d) approval state transitions, (e) persistence/recovery, and (f) acceptance tests. Preserve all existing feature-type selection, skill extensibility, design approval, quality gates, metrics and manual feature closure. Keep the implementation minimal and demonstrate one end-to-end vertical slice before adding second providers or transport options.
