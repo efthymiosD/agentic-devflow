@@ -1,0 +1,50 @@
+# Agentic DevFlow framework configuration (this repository as a project)
+
+schema_version: 1
+project_id: agentic-devflow
+profile: developer-controlled
+
+approval:
+  planning: required
+  subtask: manual
+  ui_design: required_when_applicable
+
+progression: manual
+delivery: none
+
+review: skill-only
+
+retry:
+  enabled: true
+  max_corrections: 3
+
+verification:
+  limited_profile: true
+  commands:
+    build: "python3 -m compileall -q examples/sample-project/src"
+    test: "python3 -m unittest discover -s examples/sample-project/tests"
+  blocking_checks:
+    - build
+    - tests
+  optional_checks:
+    - maintainability
+    - architecture
+    - security
+    - reliability
+    - duplication
+
+publishing:
+  enabled: true
+  require_owner_approval: true
+  target: github:efthymiosD/agentic-devflow
+
+git:
+  provider: github
+  adapter: cli
+  remote: origin
+  host: github.com
+  feedback:
+    enabled: false
+    sync_trigger: manual
+    require_change_approval: true
+    reply_on_completion: false
