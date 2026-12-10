@@ -3,7 +3,7 @@
 ## DevFlow (opt-in workflow)
 
 DevFlow is optional. Do not automatically initialize or resume a DevFlow run in ordinary
-sessions. Only when the user explicitly invokes a `/devflow-*` command or requests the
+sessions. Only when the user explicitly invokes a `/df-*` command or requests the
 DevFlow workflow, read `.devflow/config.yaml` and the orchestration instructions at
 `.devflow/workflow/orchestrator.md`, then operate as the DevFlow Orchestrator for the
 active run — reading only that run's state and referenced artifacts.

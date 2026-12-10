@@ -1,5 +1,5 @@
 ---
-name: DevFlow Next
+name: DF Next
 description: Owner progression event — advance past the accepted, committed subtask
 disable-model-invocation: true
 ---

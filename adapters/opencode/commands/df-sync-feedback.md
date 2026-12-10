@@ -1,5 +1,5 @@
 ---
-description: On-demand MR/PR feedback sync for the active DevFlow run (usage: /devflow-sync-feedback [request-id])
+description: On-demand MR/PR feedback sync for the active DevFlow run (usage: /df-sync-feedback [request-id])
 ---
 
 On-demand sync of MR/PR review feedback for the active DevFlow run. Never polled, never

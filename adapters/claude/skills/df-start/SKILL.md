@@ -1,5 +1,5 @@
 ---
-name: DevFlow Start
+name: DF Start
 description: Opt-in entry skill — start a DevFlow feature run (manual invocation only)
 disable-model-invocation: true
 ---

@@ -9,7 +9,7 @@ description: One-time lightweight DevFlow onboarding for a project; auto-discove
 
 # Init Project
 
-Use when `/devflow-start` (or any DevFlow command) finds no `.devflow/config.yaml`.
+Use when `/df-start` (or any DevFlow command) finds no `.devflow/config.yaml`.
 
 ## Workflow
 
@@ -46,6 +46,6 @@ Use when `/devflow-start` (or any DevFlow command) finds no `.devflow/config.yam
      UNVERIFIED | NOT_YET_TESTABLE`, with remediation. Never leak credentials or token
      scopes; never silently fall back to another identity.
    - If provider access is unavailable: continue local-only onboarding, clearly disable
-     provider-dependent commands (`/devflow-sync-feedback`), and offer revalidation on
+     provider-dependent commands (`/df-sync-feedback`), and offer revalidation on
      demand after permissions change.
 8. Report what was auto-discovered vs asked, and stop — no feature work in this skill.

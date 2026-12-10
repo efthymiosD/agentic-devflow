@@ -92,7 +92,7 @@ entries + build/test commands — never a redesigned workflow.
 
 ## 9. MR/PR feedback loop (annex v1.1)
 
-Runs on explicit `/devflow-sync-feedback` only. Full contract: `core/git-provider-contract.md`.
+Runs on explicit `/df-sync-feedback` only. Full contract: `core/git-provider-contract.md`.
 
 ```text
 existing MR/PR (developer-created or DevFlow-created per delivery mode)

@@ -1,7 +1,7 @@
 # Orchestrator Contract
 
 The Main AI Orchestrator is the primary agent running a DevFlow feature. This is the
-behavioral contract loaded when a `/devflow-*` command starts a run.
+behavioral contract loaded when a `/df-*` command starts a run.
 
 ## Role
 
@@ -14,7 +14,7 @@ behavioral contract loaded when a `/devflow-*` command starts a run.
 
 ## Session protocol
 
-1. On entry (`/devflow-start|resume|status|next|done`): read `.devflow/config.yaml`; if
+1. On entry (`/df-start|resume|status|next|done`): read `.devflow/config.yaml`; if
    missing, run the `init-project` skill (lightweight onboarding) first.
 2. Load `runs/<RUN-ID>/state.json` for the active run (or `runs/index.json` to find it).
 3. Reconcile reality before proceeding: Git branch/head/dirty vs recorded; pending

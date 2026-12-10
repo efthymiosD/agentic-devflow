@@ -22,7 +22,7 @@ What requires explicit owner approval, how it is recorded, and what can never be
    (append-only) and mirrored in `state.json`.
 3. **No implicit approvals.** Silence, a merge, green CI, or a commit is never an approval.
 4. **No self-approval.** The Orchestrator and every subagent are structurally incapable of
-   producing an approval event; only owner commands (`/devflow-next`, `/devflow-done`,
+   producing an approval event; only owner commands (`/df-next`, `/df-done`,
    explicit yes in chat) generate them.
 5. **Weakening requires re-approval.** Changing an approved behavior scenario, deleting a
    subtask, or altering acceptance criteria reopens `WAITING_PLAN_APPROVAL`.

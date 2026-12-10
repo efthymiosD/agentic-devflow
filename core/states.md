@@ -40,7 +40,7 @@ Exiting them always returns to the exact prior stage recorded in `state.json`.
 | `AWAITING_FEATURE_ACCEPTANCE` | Everything passed | Manual QA; **`Mark as Done`** |
 | `DONE` | Closed; project knowledge may update | — |
 | `BLOCKED` | Retry exhaustion, uncertainty, or gate block | Decide how to proceed |
-| `PAUSED` | Explicit `/devflow-pause` | Resume via `/devflow-resume` |
+| `PAUSED` | Explicit `/df-pause` | Resume via `/df-resume` |
 | `FAILED` | Harness/tool error with no safe continuation | Re-run or repair |
 
 ## Valid transition rules
@@ -53,7 +53,7 @@ Exiting them always returns to the exact prior stage recorded in `state.json`.
 4. `WAITING_COMMIT` exists only under `progression/approval: manual`; in automatic profiles
    it is skipped by configuration, never by improvisation.
 5. `DONE` is reachable **only** from `AWAITING_FEATURE_ACCEPTANCE` and **only** via a human
-   `Mark as Done` (or `/devflow-done`). No automated path exists.
+   `Mark as Done` (or `/df-done`). No automated path exists.
 6. Every stage change updates `state.json` with: stage, task_id, timestamp (with timezone),
    and — before non-idempotent external operations — a pending-operation record (see
    `docs/workflow-contract.md` §5).

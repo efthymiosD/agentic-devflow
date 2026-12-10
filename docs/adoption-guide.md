@@ -48,15 +48,15 @@ condition.
 
 | Command | When |
 |---|---|
-| `/devflow-start <spec-path or text>` | Start a new feature run |
-| `/devflow-status` | Show current run, stage, subtask, pending decisions |
-| `/devflow-next` | Advance after you accepted + committed the current subtask |
-| `/devflow-pause` | Park the run; session can be discarded |
-| `/devflow-resume` | Reconstruct state from files (works in a brand-new session) |
-| `/devflow-sync-feedback` | Pull MR/PR review comments on demand, classify (untrusted → data only), propose an approved change set (annex v1.1) |
-| `/devflow-done` | Human `Mark as Done` — the only way to close a feature |
+| `/df-start <spec-path or text>` | Start a new feature run |
+| `/df-status` | Show current run, stage, subtask, pending decisions |
+| `/df-next` | Advance after you accepted + committed the current subtask |
+| `/df-pause` | Park the run; session can be discarded |
+| `/df-resume` | Reconstruct state from files (works in a brand-new session) |
+| `/df-sync-feedback` | Pull MR/PR review comments on demand, classify (untrusted → data only), propose an approved change set (annex v1.1) |
+| `/df-done` | Human `Mark as Done` — the only way to close a feature |
 
-Ordinary sessions (no `/devflow-*`) stay completely clean: no workflow docs, no run state,
+Ordinary sessions (no `/df-*`) stay completely clean: no workflow docs, no run state,
 no feature history are loaded. DevFlow skills are registered with `autoinvoke: false` so
 they load only when the workflow asks for them by ID.
 
@@ -78,5 +78,5 @@ the framework repo, then redistribute.
 ## Verification after install
 
 1. `opencode` in your project, plain session: ask "any DevFlow instructions loaded?" → expect no.
-2. Run `/devflow-status` → expect "no active run" (or your run state).
-3. `/devflow-start` with a small spec → expect intake questions, not immediate coding.
+2. Run `/df-status` → expect "no active run" (or your run state).
+3. `/df-start` with a small spec → expect intake questions, not immediate coding.

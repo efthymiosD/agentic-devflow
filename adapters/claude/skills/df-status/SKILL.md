@@ -1,5 +1,5 @@
 ---
-name: DevFlow Status
+name: DF Status
 description: Opt-in entry skill — read-only report of the active DevFlow run
 disable-model-invocation: true
 ---

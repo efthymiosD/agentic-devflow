@@ -1,5 +1,5 @@
 ---
-description: Resume the active DevFlow run in this (possibly brand-new) session. Usage: /devflow-resume [RUN-ID]
+description: Resume the active DevFlow run in this (possibly brand-new) session. Usage: /df-resume [RUN-ID]
 ---
 
 Resume a DevFlow run from files only — this session has no prior conversation memory.

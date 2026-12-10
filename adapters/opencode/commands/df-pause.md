@@ -9,5 +9,5 @@ Pause the active DevFlow run.
    resolve it first (verify/record or block) — pausing must not leave ambiguity.
 3. Set `stage: PAUSED` recording `prior_stage`, write the checkpoint timestamp, and save a
    one-paragraph resume note (what was happening, what comes next) in the run directory.
-4. Tell the owner the session can be discarded and that `/devflow-resume` restores the run
+4. Tell the owner the session can be discarded and that `/df-resume` restores the run
    in any new session from files alone.

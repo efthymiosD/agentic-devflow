@@ -1,5 +1,5 @@
 ---
-description: Start a DevFlow feature run (opt-in). Usage: /devflow-start <spec-path or feature description>
+description: Start a DevFlow feature run (opt-in). Usage: /df-start <spec-path or feature description>
 ---
 
 Start a DevFlow feature run.

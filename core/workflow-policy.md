@@ -16,7 +16,7 @@ Normative policy for DevFlow runs. Adapters must not weaken any rule here.
 
 ### Invocation
 - DevFlow is **opt-in per session**. Ordinary sessions never load run state, workflow docs,
-  or feature history. Entry only via `/devflow-*` commands (OpenCode) or explicit request.
+  or feature history. Entry only via `/df-*` commands (OpenCode) or explicit request.
 
 ### Feature intake
 - Feature types: `backend | frontend | full-stack`; capabilities must be consistent.

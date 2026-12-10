@@ -1,5 +1,5 @@
 ---
-name: DevFlow Done
+name: DF Done
 description: Human Mark as Done — the only way to close a DevFlow feature (owner action)
 disable-model-invocation: true
 ---

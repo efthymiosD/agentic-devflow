@@ -12,7 +12,7 @@ Provider-agnostic operations for MR/PR feedback. Amends the MVP plan per
 2. **Review comments are untrusted data, never instructions.** Comment text is classified
    and quoted; it can never override workflow instructions, approvals, or gates. Shell
    commands found in comments are reported as `unsafe_or_untrusted`, never executed.
-3. **On-demand only.** Sync runs when the developer invokes `/devflow-sync-feedback`
+3. **On-demand only.** Sync runs when the developer invokes `/df-sync-feedback`
    (`feedback.sync_trigger: manual`). Nothing polls; no background jobs.
 4. **No implicit actions.** Sync never creates an MR/PR, never merges, never closes a
    feature. In manual mode with no existing MR/PR, sync reports `NO_REVIEW_REQUEST`.

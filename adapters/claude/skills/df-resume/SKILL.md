@@ -1,5 +1,5 @@
 ---
-name: DevFlow Resume
+name: DF Resume
 description: Opt-in entry skill — resume the active DevFlow run from files in a new session
 disable-model-invocation: true
 ---

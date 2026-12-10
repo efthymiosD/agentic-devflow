@@ -17,7 +17,7 @@ You start a feature with one command. From there, the framework runs a fixed,
 auditable pipeline — the AI does the work, but every gate that matters is yours:
 
 ```text
-  you: /devflow-start <spec>
+  you: /df-start <spec>
      │
      ▼
   INTAKE ──► DISCOVERY ──► GRILLING ──► PLANNING ────────► ✋ PLAN APPROVAL (hash-pinned)
@@ -30,7 +30,7 @@ auditable pipeline — the AI does the work, but every gate that matters is your
      │   IMPLEMENT (Implementer subagent) → REVIEW → VERIFY (real gates)        │
      │        → ✋ SUBTASK APPROVAL → commit → ✋ Next ───────────────────────────┘
      ▼
-  FINAL VERIFYING ──► ✋ AWAITING FEATURE ACCEPTANCE ──► you: /devflow-done
+  FINAL VERIFYING ──► ✋ AWAITING FEATURE ACCEPTANCE ──► you: /df-done
 ```
 
 **The moving parts:**
@@ -50,7 +50,7 @@ auditable pipeline — the AI does the work, but every gate that matters is your
   wire up; results are `PASS / FAIL / UNKNOWN / NOT_CONFIGURED` — configured checks that
   fail block the run, and unconfigured ones are disclosed, never silently skipped.
 - **Durable state** — `.devflow/runs/<RUN-ID>/state.json` + artifacts are the source of
-  truth. Close the terminal, crash, come back next week: `/devflow-resume` reconstructs
+  truth. Close the terminal, crash, come back next week: `/df-resume` reconstructs
   everything from files and reconciles it against actual Git/remote state before
   proceeding. A wrong branch or unrecorded push is stopped and shown to you, never
   silently "fixed".
@@ -64,21 +64,23 @@ an approved scenario) can only come from you.
 
 ## Getting started
 
-### 1. Install into your project (once, ~2 minutes)
+### 1. Install into your project (one command)
 
-From the framework repo root, inside your project:
+From a checkout of this repo:
 
 ```sh
-mkdir -p <project>/.opencode <project>/.devflow
-cp -R <devflow>/adapters/opencode/agents    <project>/.opencode/agents
-cp -R <devflow>/adapters/opencode/commands  <project>/.opencode/commands
-cp -R <devflow>/adapters/opencode/skills    <project>/.opencode/skills
-cp -R <devflow>/core/.                      <project>/.devflow/workflow/
-cp -R <devflow>/skills                      <project>/.devflow/workflow/skills
-mkdir -p <project>/.devflow/{knowledge,specs,runs,local}
-cat <devflow>/adapters/opencode/AGENTS-POINTER.md >> <project>/AGENTS.md   # append, never overwrite
-printf '.devflow/local/\n.devflow/runs/\n' >> <project>/.gitignore
+git clone https://github.com/efthymiosD/agentic-devflow.git
+agentic-devflow/install.sh /path/to/your/project
 ```
+
+`install.sh` copies the verified OpenCode adapter (agents, commands, skills), the workflow
+contracts, creates the runtime directories, appends the opt-in pointer to `AGENTS.md`
+(never overwrites), and updates `.gitignore`. Flags: `--lean` skips the
+`.devflow/workflow/skills` reference copies (rely on the skill-tool copies in
+`.opencode/skills` — no duplication). Config onboarding is *not* done by the script —
+the first `/df-start` runs it from repository evidence, asking only what it cannot discover.
+(Distribution as a proper package — npm/Homebrew — is on the roadmap; the script is the
+MVP-grade one-command install.)
 
 Commit `.devflow/` (except `local/`, `runs/`), `.opencode/`, and the `AGENTS.md` pointer —
 teammates get DevFlow by cloning, no repeated onboarding.
@@ -86,7 +88,7 @@ teammates get DevFlow by cloning, no repeated onboarding.
 ### 2. First run
 
 ```
-/devflow-start <spec file or paste your feature description>
+/df-start <spec file or paste your feature description>
 ```
 
 The first invocation runs lightweight **onboarding**: it inspects your repo, auto-discovers
@@ -98,12 +100,12 @@ sessions stay completely clean — DevFlow loads nothing unless you invoke it.
 
 | Command | What it does |
 |---|---|
-| `/devflow-start <spec>` | Start a feature (intake → discovery → grilling → plan → **your approval**) |
-| `/devflow-status` | Read-only: run, stage, subtask, pending decisions |
-| `/devflow-next` | Advance after you accepted + committed a subtask |
-| `/devflow-sync-feedback` | Pull MR/PR review comments on demand, classify, propose an approved change set |
-| `/devflow-pause` / `/devflow-resume` | Discard the session and reconstruct from files in any new session |
-| `/devflow-done` | Human `Mark as Done` — the *only* way to close a feature |
+| `/df-start <spec>` | Start a feature (intake → discovery → grilling → plan → **your approval**) |
+| `/df-status` | Read-only: run, stage, subtask, pending decisions |
+| `/df-next` | Advance after you accepted + committed a subtask |
+| `/df-sync-feedback` | Pull MR/PR review comments on demand, classify, propose an approved change set |
+| `/df-pause` / `/df-resume` | Discard the session and reconstruct from files in any new session |
+| `/df-done` | Human `Mark as Done` — the *only* way to close a feature |
 
 ---
 
@@ -123,6 +125,28 @@ DevFlow keeps the intelligence and adds the delivery discipline:
 | **Review feedback** | Paste comments manually, hope | On-demand sync: comments normalized, classified (untrusted input never executed), proposed changes require your approval |
 | **Autonomous drift** | The agent decides, you discover | Approvals are structural: commit/accept/close are separate events only you can trigger |
 | **Multi-agent chaos** | One mega-prompt does everything | Bounded subagents with enforced permissions; one implementer at a time |
+| **Time accounting** | Nobody knows how long it really took | Feature Delivery Time from persisted timestamps — start to your `Mark as Done`, pauses included, formatted for humans |
+| **Token burn** | Every session re-reads the world; big transcripts, repeated context | Structured, token-frugal pipeline (below) |
+
+### Token & attention economy
+
+The pipeline is structured specifically so the model pays for relevance, not volume:
+
+- **On-demand skills.** Harness skills are listed by one-line description; the *body*
+  loads only when the stage needs it. Plain sessions load nothing at all.
+- **Subagent context isolation.** Each subagent starts with a fresh context carrying
+  exactly its inputs (subtask snapshot, manifest, conventions) and returns a short
+  report — the orchestrator never absorbs an implementer's full working transcript.
+- **Files over chat.** Plans, manifests, reports, and evidence live in `.devflow/`;
+  resuming reads the state file and referenced artifacts, not a bloated conversation.
+- **Path-referenced context.** The orchestrator's working set is the current stage's
+  instructions + the active subtask snapshot + the applicable skills; everything else
+  is a file path, not inline content. Other features' histories are never loaded.
+- **Scan-sized reports.** Subtask briefs target a 30–60-second read; raw logs and full
+  analyzer output stay in artifacts, referenced by path.
+- **Read-only reviewers answer with findings**, not restatements of your diff.
+- **Pause/resume without replay.** `/df-pause` + `/df-resume` move a run between
+  sessions with no re-priming overhead — the state file *is* the context.
 
 The honest cost: DevFlow adds ceremony. For a one-line fix, plain harness usage wins.
 For a feature that someone else will have to maintain — or that you'll return to after

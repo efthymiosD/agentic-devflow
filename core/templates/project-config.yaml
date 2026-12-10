@@ -51,7 +51,7 @@ git:
   host: null                # optional self-hosted override — confirm with developer
   feedback:
     enabled: true
-    sync_trigger: manual    # MVP only — on-demand /devflow-sync-feedback, never polled
+    sync_trigger: manual    # MVP only — on-demand /df-sync-feedback, never polled
     include_general_comments: true
     include_inline_comments: true
     include_review_summaries: true
