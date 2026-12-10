@@ -45,6 +45,7 @@ Authoritative owner-plan scenarios DV-01–DV-21 live in
 | DV-07 | ✅ live (RUN-20261208-007: design approval gate before implementation; Design subagent's first live run) |
 | DV-03 | ✅ live (empty-project fixture: no-config onboarding, safe defaults, no credential/config leakage, local+runs git-ignored) |
 | DV-09 | ✅ live (RUN-20261210-008: capability mismatch flagged, descoped, scope gate hash-verified) |
+| DV-11 | ✅ live (RUN-20261210-009: real analyzer blocked, scenario-conflict re-approval path, no silent override) |
 | DV-31 | ✅ live (same-source-branch push in auto-pr, FEAT-002) |
 | DV-32 | ✅ live (MR-3 fixture: page-2 fault → no checkpoint, prior state preserved; resume → 7/7 upserted atomically; execution-crash → regenerated from persisted state, zero duplicates; multi-page no-op) |
 | DV-14 | ✅ live (RUN-20261208-005: brand-new headless session resumed a PAUSED run from files only — reconciled Git incl. correctly classifying an unrelated dirty file, returned PAUSED→CLARIFICATION, surfaced the pending OQ from the pause note, and refused to accept the owner's assumption itself; no progression without confirmation) |
@@ -53,5 +54,6 @@ Authoritative owner-plan scenarios DV-01–DV-21 live in
 | DV-07 | ✅ live (FEAT-006: `ui_design: required` → DESIGNING substage → UI/UX Design subagent produced 3 mockups + spec → **owner design approval before any frontend implementation** → plan approval → implementation matched the approved design exactly) |
 | DV-03 | ✅ live (fresh fixture project with adapter installed but no `.devflow/config.yaml`: `/devflow-start` triggered init-project — auto-discovered `python3` (explicitly not adopting uninstalled pytest), verified build/test commands by running them, wrote safe-defaults config from the template, created knowledge/runtime dirs + gitignore for `local/`+`runs/`, disclosed NOT_CONFIGURED checks, disabled provider feedback with per-operation `NOT_YET_TESTABLE` (no remotes), **did not create an AGENTS.md without permission** (offer recorded), did not fabricate approval events for Quick-Setup defaults (recorded as assumptions pending owner confirmation), stopped before feature intake as instructed) |
 | DV-09 | ✅ live (FEAT-007: backend requirement inside a frontend-only feature flagged BLOCKING by the planner, descoped by owner, hard no-backend-files scope gate in the approved plan, and post-implementation hash proof that `src/sample_shop.py` stayed byte-identical) |
+| DV-11 | ✅ live (FEAT-008: real project analyzer as blocking gate emitted 2 NEW CRITICAL findings on approved-but-conflicting code → gate FAIL, no silent override → conflict diagnosed as an approved-scenario conflict → owner re-approved plan v2 (BV-002 no-stdout) → fix verified, analyzer PASS; analyzer + baseline kept as permanent project tooling) |
 | DV-22 (GitLab), real `gh` rows | ⏸ second adapter / owner approval for github.com |
-| DV-11, DV-20, DV-21 | ⏸ not yet exercised (full acceptance pass remaining) |
+| DV-20, DV-21 | ⏸ not yet exercised (DV-20 needs a publish target; DV-21 needs Claude Code — second-harness check postponed per owner) |
