@@ -53,7 +53,7 @@ condition.
 | `/df-next` | Advance after you accepted + committed the current subtask |
 | `/df-pause` | Park the run; session can be discarded |
 | `/df-resume` | Reconstruct state from files (works in a brand-new session) |
-| `/df-sync-feedback` | Pull MR/PR review comments on demand, classify (untrusted → data only), propose an approved change set (annex v1.1) |
+| `/df-sync-feedback` | Pull MR/PR review comments on demand, classify (untrusted → data only), propose an approved change set (Git Provider & MR/PR Feedback Loop, v1.1) |
 | `/df-done` | Human `Mark as Done` — the only way to close a feature |
 
 Ordinary sessions (no `/df-*`) stay completely clean: no workflow docs, no run state,

@@ -26,7 +26,7 @@ Use when `/df-start` (or any DevFlow command) finds no `.devflow/config.yaml`.
    `local/` as needed; ensure `.gitignore` covers `local/` and `runs/`.
 6. If an `AGENTS.md` pointer section is missing, offer to append the standard DevFlow
    pointer. **Never overwrite existing AGENTS.md/CLAUDE.md content.**
-7. **Git provider + feedback onboarding (annex v1.1)** — when `git.feedback.enabled`:
+7. **Git provider + feedback onboarding (Git Provider & MR/PR Feedback Loop, v1.1)** — when `git.feedback.enabled`:
    - Inspect configured remotes and propose `git.provider` (`auto`). Ask the developer to
      confirm ambiguous custom hosts, multiple remotes, or mismatched configuration; do
      not treat a remote as definitive for self-hosted/mirrored repositories.

@@ -35,5 +35,5 @@ What requires explicit owner approval, how it is recorded, and what can never be
 Even with `profile: autonomous`:
 - planning approval, design approval, `Mark as Done`, and publishing remain owner-only;
 - full-auto delivery additionally requires demonstrated DV-16/17 kill-test reliability
-  (plan §M5) — until then the adapter refuses to enable it;
+  (see docs/acceptance-tests.md DV-16/17) — until then the adapter refuses to enable it;
 - host-enforced branch protection is always honored; uncertainty stops the run.

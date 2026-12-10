@@ -39,7 +39,7 @@ publishing:
   enabled: false
   require_owner_approval: true
 
-# Git provider + MR/PR feedback (annex v1.1; .devflow/workflow/git-provider-contract.md).
+# Git provider + MR/PR feedback (Git Provider & MR/PR Feedback Loop v1.1; .devflow/workflow/git-provider-contract.md).
 git:
   provider: auto
   adapter: cli

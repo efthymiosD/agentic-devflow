@@ -1,6 +1,6 @@
 # Adapter Consistency Checklist
 
-Adapters are **checked-in copies** of canonical sources (plan §2: no generator until drift
+Adapters are **checked-in copies** of canonical sources (no generator until drift
 becomes a demonstrated problem). This checklist keeps copies honest.
 
 ## Regeneration rules
@@ -9,8 +9,8 @@ becomes a demonstrated problem). This checklist keeps copies honest.
 |---|---|---|
 | `adapters/opencode/agents/*.md` body | `agents/<role>.md` | Provenance comment + installed-contract paths (`.devflow/workflow/…`) replacing repo-relative references; frontmatter added |
 | `adapters/opencode/skills/*/SKILL.md` | `skills/<id>/SKILL.md` | `metadata: opencode/autoinvoke: false` prepended to frontmatter |
-| `adapters/opencode/commands/*` | plan §4.2 + `core/orchestrator.md` | n/a (commands are adapter-native) |
-| `adapters/claude/**` | `agents/`, `skills/`, plan §4.1 | UNVERIFIED scaffolds; Claude frontmatter (`name`/`description`/`tools`) |
+| `adapters/opencode/commands/*` | `core/orchestrator.md` | n/a (commands are adapter-native) |
+| `adapters/claude/**` | `agents/`, `skills/`, `docs/adoption-guide.md` | UNVERIFIED scaffolds; Claude frontmatter (`name`/`description`/`tools`) |
 
 ## Drift check (run after any edit to core/, agents/, or skills/)
 

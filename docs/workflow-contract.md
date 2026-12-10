@@ -90,7 +90,7 @@ instructions and verification requirements; they may **not** override planning a
 state rules, or human `Mark as Done`. A future capability (e.g. mobile) adds capability
 entries + build/test commands — never a redesigned workflow.
 
-## 9. MR/PR feedback loop (annex v1.1)
+## 9. MR/PR feedback loop (Git Provider & MR/PR Feedback Loop, v1.1)
 
 Runs on explicit `/df-sync-feedback` only. Full contract: `core/git-provider-contract.md`.
 

@@ -1,10 +1,41 @@
 # Acceptance Tests
 
-Authoritative owner-plan scenarios DV-01–DV-21 live in
-`DevFlow_Local_MVP_Implementation_Plan.md` §6 (owner-held). This file adds the
-**Git Provider & MR/PR Feedback annex (v1.1)** scenarios as DV-22–DV-37.
+The framework's own acceptance suite. DV-01–DV-21 originate from the governing
+delivery specification; DV-22–DV-37 come from the
+**Git Provider & MR/PR Feedback Loop** design (v1.1,
+`docs/git-provider-and-mr-feedback-loop.md`).
 
-## Provider & feedback scenarios (annex §8)
+## Core delivery scenarios (DV-01–21)
+
+| ID | Scenario | Expected |
+|----|----------|----------|
+| DV-01 | Open an ordinary coding session | No DevFlow run auto-loaded |
+| DV-02 | Explicit DevFlow start | Project config loaded, feature spec requested |
+| DV-03 | No project config | Lightweight onboarding creates shared safe config |
+| DV-04 | Missing/ambiguous requirements | Grilling before planning approval; no implementation |
+| DV-05 | Unapproved plan | Implementation refused |
+| DV-06 | Approved plan, sequential tasks | Only one implementation active at a time |
+| DV-07 | UI feature with new screen | Visual HTML mockup and owner design approval first |
+| DV-08 | Backend-only feature | No UI/UX agent invocation |
+| DV-09 | Frontend-only feature with existing API | Backend changes are not invented |
+| DV-10 | Behavioral scenario absent/failing | Verification not passed; missing behavior visible |
+| DV-11 | New configured critical analyzer finding | Block or retry; no silent override |
+| DV-12 | Manual commit mode | Stop before commit, confirm actual owner commit, await `Next` |
+| DV-13 | Retry count exhausted | BLOCKED, evidence saved, no progression |
+| DV-14 | Close/reopen harness in new session | Read selected run state without old chat history |
+| DV-15 | Unexpected change to Git branch/head | Stop and reconcile; never overwrite silently |
+| DV-16 | Crash after successful PR creation | No duplicate PR on recovery; block if uncertain |
+| DV-17 | Full auto PR with passing CI but host requires review | Do not bypass host requirement |
+| DV-18 | Automatic workflow reaches final test PASS | Still requires human `Mark as Done` |
+| DV-19 | Feature closed after a long pause | Elapsed delivery time includes pause |
+| DV-20 | Publishing enabled | No publish until approved final document + destination |
+| DV-21 | Same feature run across supported harnesses | Same artifacts/rules, noting capability differences |
+
+**Gate:** DV-01–15 and DV-18–19 are the core go/no-go set; full-auto delivery is not
+advertised as safe until DV-16/17 pass with a reliable implementation; publishing
+requires DV-20.
+
+## Provider & feedback scenarios (docs/git-provider-and-mr-feedback-loop.md §8)
 
 | ID | Scenario | Expected |
 |----|----------|----------|
@@ -30,7 +61,7 @@ Authoritative owner-plan scenarios DV-01–DV-21 live in
 - `sync-feedback` may ship only with DV-24, DV-27, DV-28, DV-30/31 (per configured mode),
   and DV-32 demonstrated on the first real adapter (GitHub/`gh` locally).
 - GitLab scenarios (DV-22) defer until a second adapter is built — optional first slice.
-- MVP MVP gate unchanged: DV-01–15, DV-18–19 core tests.
+- Gate unchanged: DV-01–15, DV-18–19 are the core go/no-go tests.
 
 ## Results so far (2026-12-08, local sandbox provider — see D-010)
 

@@ -38,7 +38,7 @@ Normative policy for DevFlow runs. Adapters must not weaken any rule here.
 
 ### Review
 - Default: `review` skill only. Hybrid mode invokes the independent Review subagent when
-  configured risk criteria trigger (plan §M3).
+  configured risk criteria trigger (see docs/acceptance-tests.md DV-11/DV-30/DV-31).
 
 ### Verification
 - Mandatory configured checks must pass; a configured check returning `UNKNOWN` never
@@ -74,7 +74,7 @@ Normative policy for DevFlow runs. Adapters must not weaken any rule here.
   optional product brief; optional documentation; optional publishing with
   draft → refine → **owner approval → publish → verify URL**.
 
-### MR/PR feedback loop (annex v1.1)
+### MR/PR feedback loop (Git Provider & MR/PR Feedback Loop, v1.1)
 - Provider-agnostic and reusable across `feature_type` and `delivery` modes; one common
   workflow (see `core/git-provider-contract.md`). `feedback.sync_trigger: manual` means
   **on-demand invocation** — orthogonal to the delivery mode; nothing polls.

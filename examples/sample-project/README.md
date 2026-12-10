@@ -1,6 +1,6 @@
 # Sample Project
 
-Minimal runnable project used by DevFlow's own acceptance tests (plan §6, DV-02…DV-19).
+Minimal runnable project used by DevFlow's own acceptance tests (DV-02…DV-19; see docs/acceptance-tests.md).
 Python stdlib only — no dependencies to install.
 
 **State:** synced with the M5+ sandbox working clone (`~/IdeaProjects/devflow-sandbox/work/sample-shop`)

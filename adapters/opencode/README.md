@@ -9,7 +9,7 @@ Native DevFlow integration for OpenCode v2.4+ (verified against v2.4.3 — see
 |---|---|---|
 | `agents/{planner,implementer,reviewer,ui-ux-designer}.md` | `.opencode/agents/` | Subagents; tool restrictions enforced via permission rules (M0-T4) |
 | `commands/devflow-{start,resume,status,next,pause,done}.md` | `.opencode/commands/` | Opt-in entry points (`/df-*`) |
-| `commands/df-sync-feedback.md` | `.opencode/commands/` | On-demand MR/PR feedback sync (annex v1.1) |
+| `commands/df-sync-feedback.md` | `.opencode/commands/` | On-demand MR/PR feedback sync (Git Provider & MR/PR Feedback Loop, v1.1) |
 | `skills/<id>/SKILL.md` | `.opencode/skills/` | Workflow skills, all `opencode/autoinvoke: false` (loaded by ID during a run only) |
 | `AGENTS-POINTER.md` | appended to `AGENTS.md` | Opt-in rule for ordinary sessions |
 

@@ -13,7 +13,7 @@
 - `skills/devflow-start/SKILL.md` … — entry + workflow skills with
   `disable-model-invocation: true` where manual-only invocation is required.
 - `CLAUDE-POINTER.md` — the opt-in prose to append to a project's `CLAUDE.md`
-  (plan §4.1). Preserve existing rules; insert only the pointer.
+  Preserve existing rules; insert only the pointer.
 
 ## Known open questions to resolve when Claude Code is installed
 

@@ -65,7 +65,7 @@ operation vs remote reality; (3) artifacts referenced by the stage; (4) retry co
 mismatch ⇒ stop in `BLOCKED` with a reconciliation summary for the owner. Automatic
 continuation only when all four reconcile cleanly.
 
-## Feedback-cycle note (annex v1.1)
+## Feedback-cycle note (Git Provider & MR/PR Feedback Loop, v1.1)
 
 MR/PR feedback sync does **not** add new states. A sync cycle runs inside the current
 stage and, after owner approval of the proposed change set, approved feedback re-enters

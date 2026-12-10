@@ -79,8 +79,7 @@ contracts, creates the runtime directories, appends the opt-in pointer to `AGENT
 `.devflow/workflow/skills` reference copies (rely on the skill-tool copies in
 `.opencode/skills` — no duplication). Config onboarding is *not* done by the script —
 the first `/df-start` runs it from repository evidence, asking only what it cannot discover.
-(Distribution as a proper package — npm/Homebrew — is on the roadmap; the script is the
-MVP-grade one-command install.)
+(Distribution as a proper package — npm/Homebrew — is on the roadmap; the script is the lean one-command install.)
 
 Commit `.devflow/` (except `local/`, `runs/`), `.opencode/`, and the `AGENTS.md` pointer —
 teammates get DevFlow by cloning, no repeated onboarding.
@@ -171,7 +170,7 @@ two weeks — the receipts, gates, and durable state are the difference between
 - **Verified:** OpenCode v2.4.3 (macOS) — onboarding, planning, sequential implementation,
   quality gates, manual/auto-PR delivery, MR feedback loop, crash recovery, publishing.
 - **Scaffolded, unverified:** Claude Code adapter (contributions welcome).
-- **Deliberately out of the MVP:** parallel worktrees, model/provider overrides, a custom
+- **Deliberately out of scope:** parallel worktrees, model/provider overrides, a custom
   CLI, full-auto delivery beyond host-enforced checks (kill-tested only in sandbox so far).
 
 Licensed under the Apache License, Version 2.0 (see `LICENSE`).

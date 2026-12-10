@@ -1,7 +1,7 @@
 # Git Provider Contract (MR/PR abstraction)
 
 Provider-agnostic operations for MR/PR feedback. Amends the MVP plan per
-`docs/annex-git-provider-and-mr-feedback.md` (v1.1). No MCP, no polling/webhooks in MVP.
+`docs/git-provider-and-mr-feedback-loop.md` (v1.1). No MCP, no polling/webhooks in MVP.
 
 ## Golden rules
 
