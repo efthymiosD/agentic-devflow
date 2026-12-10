@@ -14,3 +14,4 @@ examples/sample-project/.pytest_cache/
 .idea/
 examples/sample-project/.opencode/
 examples/sample-project/.devflow/workflow/
+.devflow/approvals.json
